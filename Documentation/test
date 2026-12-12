@@ -1,0 +1,14 @@
+$ParisOU = "OU=Paris,DC=contoso,DC=com"
+
+$Users = Get-ADUser -Filter "City -eq 'Paris'"
+
+foreach ($User in $Users) {
+
+    Move-ADObject -Identity $User.DistinguishedName `
+        -TargetPath $ParisOU
+
+    Disable-ADAccount -Identity $User.ObjectGUID
+
+    Set-ADUser -Identity $User.ObjectGUID `
+        -ChangePasswordAtLogon $true
+}
